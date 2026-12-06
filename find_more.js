@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Find More Plus
-// @version      4.2
+// @version      4.3
 // @license MIT
 // @description  Find more about your favorite camgirl
 // @icon         https://stripchat.com/favicon.ico
@@ -36,14 +36,15 @@
         return; // nothing else matters during a redirect
     }
 
-    // Language subdomains (de/fr/es/... chaturbate.com) serve the same rooms —
-    // bounce them to the plain domain so pages and buttons always behave consistently.
-    const cbLang = window.location.hostname.match(
-        /^(de|es|fr|it|hu|nl|pl|pt|ro|ru|sv|tr|ja|ko|zh|cs|da|fi|el|no|bg|uk|he|ar|th|vi|id)\.chaturbate\.com$/i
+    // Language subdomains (de/fr/es/... chaturbate.com or stripchat.com) serve the same
+    // rooms — bounce them to the plain domain so pages and buttons behave consistently.
+    const langMatch = window.location.hostname.match(
+        /^(de|es|fr|it|hu|nl|pl|pt|ro|ru|sv|tr|ja|ko|zh|cs|da|fi|el|no|bg|uk|he|ar|th|vi|id)\.(chaturbate|stripchat)\.com$/i
     );
-    if (cbLang) {
+    if (langMatch) {
+        const plainHost = `${langMatch[2].toLowerCase()}.com`;
         window.location.replace(
-            `https://chaturbate.com${window.location.pathname}${window.location.search}${window.location.hash}`
+            `https://${plainHost}${window.location.pathname}${window.location.search}${window.location.hash}`
         );
         return; // nothing else matters during a redirect
     }
