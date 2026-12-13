@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Find More Plus
-// @version      4.4
+// @version      4.5
 // @license MIT
 // @description  Find more about your favorite camgirl
 // @icon         https://stripchat.com/favicon.ico
@@ -22,6 +22,8 @@
 // @match        https://*.nrtool.st/*
 // @match        https://nrtool.to/*
 // @match        https://*.nrtool.to/*
+// @match        https://statbate.com/*
+// @match        https://*.statbate.com/*
 // @grant        none
 // ==/UserScript==
 
@@ -29,7 +31,19 @@
     'use strict';
 
     const VERSION =
-        (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || '4.4';
+        (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || '4.5';
+
+    // Statbate moved off the dead .com domain (including plus.statbate.com): rewrite the host
+    // to .net, preserving path/query/hash, so stale bookmarks still land on the live site.
+    if (/(^|\.)statbate\.com$/i.test(window.location.hostname)) {
+        const statbateHost = window.location.hostname
+            .replace(/^www\./i, '')
+            .replace(/statbate\.com$/i, 'statbate.net');
+        window.location.replace(
+            `https://${statbateHost}${window.location.pathname}${window.location.search}${window.location.hash}`
+        );
+        return; // nothing else matters during a redirect
+    }
 
     // Redirect the old nrtool.to domain to the current nrtool.st, preserving path/query/hash.
     if (window.location.hostname.includes('nrtool.to')) {
