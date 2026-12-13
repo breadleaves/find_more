@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Find More Plus
-// @version      4.3
+// @version      4.4
 // @license MIT
 // @description  Find more about your favorite camgirl
 // @icon         https://stripchat.com/favicon.ico
@@ -27,6 +27,9 @@
 
 (function () {
     'use strict';
+
+    const VERSION =
+        (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || '4.4';
 
     // Redirect the old nrtool.to domain to the current nrtool.st, preserving path/query/hash.
     if (window.location.hostname.includes('nrtool.to')) {
@@ -227,7 +230,7 @@
                       </svg>`,
                     null,
                     cls,
-                    `https://statbate.com/search/${cfg.statbate}/${modelName}`
+                    `https://statbate.net/search/${cfg.statbate}/${modelName}`
                 )
             ];
             buttons.find(b => b.id === 'recume-performer-button').dataset.sites = 'cb,recu,cf';
@@ -558,7 +561,7 @@
                 });
             }
         }).observe(document.body, {childList: true, subtree: true, attributes: true});
-        console.info('[Find More Plus] 3.2 active on chaturfier');
+        console.info(`[Find More Plus] ${VERSION} active on chaturfier`);
 
         // Fallback: some links have a JS click handler bound to the redirect,
         // so also intercept clicks (capture phase, before the site's handler).
@@ -662,7 +665,7 @@
                         `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24">
                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>
                          </svg>`,
-                        `https://statbate.com/search/${cfg.statbate}/${modelName}`
+                        `https://statbate.net/search/${cfg.statbate}/${modelName}`
                     ));
                 }
                 buttons.push(tab(
@@ -686,7 +689,7 @@
                 target.parentNode.insertBefore(g, target.nextSibling);
             }
         });
-        console.info(`[Find More Plus] 3.8 active on nrtool (key: ${key_now() || '?'})`);
+        console.info(`[Find More Plus] ${VERSION} active on nrtool (key: ${key_now() || '?'})`);
     }
 
     switch (common.getSiteKey()) {
