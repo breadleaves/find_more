@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Find More Plus
-// @version      4.6
+// @version      4.7
 // @license MIT
 // @description  Find more about your favorite camgirl
 // @icon         https://stripchat.com/favicon.ico
@@ -31,7 +31,7 @@
     'use strict';
 
     const VERSION =
-        (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || '4.6';
+        (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || '4.7';
 
     // Statbate moved off the dead .com domain (including plus.statbate.com): rewrite the host
     // to .net, preserving path/query/hash, so stale bookmarks still land on the live site.
@@ -348,10 +348,12 @@
             },
             insert(target, g) {
                 // Classic layout: keep buttons in front of the existing buttons wrapper.
-                // New hero layout: put the row right after the action pills (Favorite/Private Tip/...).
+                // New hero layout: put the row right after the action pills (Favorite/Private Tip/...),
+                // with a tiny gap so it doesn't sit flush against them.
                 if (target.matches('.view-cam-buttons-wrapper')) {
                     target.parentNode.insertBefore(g, target);
                 } else {
+                    g.style.marginTop = '4px';
                     target.parentNode.insertBefore(g, target.nextSibling);
                 }
             }
