@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Find More Plus
-// @version      4.7
+// @version      4.8
 // @license MIT
 // @description  Find more about your favorite camgirl
 // @icon         https://stripchat.com/favicon.ico
@@ -31,7 +31,7 @@
     'use strict';
 
     const VERSION =
-        (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || '4.7';
+        (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || '4.8';
 
     // Statbate moved off the dead .com domain (including plus.statbate.com): rewrite the host
     // to .net, preserving path/query/hash, so stale bookmarks still land on the live site.
@@ -54,12 +54,15 @@
     }
 
     // Language subdomains (de/fr/es/... chaturbate.com or stripchat.com) serve the same
-    // rooms — bounce them to the plain domain so pages and buttons behave consistently.
+    // rooms — bounce them so pages and buttons behave consistently. Stripchat must land on
+    // en.stripchat.com: plain stripchat.com alone keeps the visitor's stored language
+    // instead of resetting it to English. Never redirect en.stripchat.com itself.
     const langMatch = window.location.hostname.match(
         /^(de|es|fr|it|hu|nl|pl|pt|ro|ru|sv|tr|ja|ko|zh|cs|da|fi|el|no|bg|uk|he|ar|th|vi|id)\.(chaturbate|stripchat)\.com$/i
     );
     if (langMatch) {
-        const plainHost = `${langMatch[2].toLowerCase()}.com`;
+        const site = langMatch[2].toLowerCase();
+        const plainHost = site === 'stripchat' ? 'en.stripchat.com' : 'chaturbate.com';
         window.location.replace(
             `https://${plainHost}${window.location.pathname}${window.location.search}${window.location.hash}`
         );
